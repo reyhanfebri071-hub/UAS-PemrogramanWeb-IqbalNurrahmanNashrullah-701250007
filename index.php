@@ -2,15 +2,14 @@
 session_start();
 require_once __DIR__ . '/src/Pesanan.php';
 
-/* ---------- Data menu (Object dari class MenuItem) ---------- */
 $daftarMenu = [
     new MenuItem(1, 'Nasi Goreng Spesial', 'Makanan', 18000),
     new MenuItem(2, 'Mie Ayam Bakso',      'Makanan', 15000),
-    new MenuItem(3, 'Ayam Geprek',         'Makanan', 17000),
-    new MenuItem(4, 'Sate Ayam (10 tusuk)', 'Makanan', 22000),
+    new MenuItem(3, 'Ayam Geprek',         'Makanan', 13000),
+    new MenuItem(4, 'Sate Ayam (10 tusuk)', 'Makanan', 15000),
     new MenuItem(5, 'Es Teh Manis',        'Minuman', 5000),
     new MenuItem(6, 'Es Jeruk',            'Minuman', 7000),
-    new MenuItem(7, 'Kopi Susu',           'Minuman', 12000),
+    new MenuItem(7, 'Kopi Susu',           'Minuman', 6000),
 ];
 
 function cariMenu(array $daftar, int $id): ?MenuItem
@@ -25,7 +24,7 @@ function cariMenu(array $daftar, int $id): ?MenuItem
 
 $tipeValid = ['dine-in' => 'Dine In', 'takeaway' => 'Take Away', 'delivery' => 'Delivery'];
 
-/* ---------- Proses input (POST) ---------- */
+/*Proses input*/
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $aksi   = $_POST['aksi'] ?? '';
     $errors = [];
@@ -36,19 +35,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $idMenu    = (int) ($_POST['menu'] ?? 0);
         $jumlah    = (int) ($_POST['jumlah'] ?? 0);
 
-        // Validasi 1: nama pelanggan wajib diisi
+        // nama pelanggan wajib diisi
         if ($pelanggan === '') {
             $errors[] = 'Nama pelanggan wajib diisi.';
         }
-        // Validasi 2: tipe pesanan harus salah satu pilihan yang valid
+        // tipe pesanan harus salah satu pilihan yang valid
         if (!array_key_exists($tipe, $tipeValid)) {
             $errors[] = 'Tipe pesanan tidak valid.';
         }
-        // Validasi 3: menu harus ada di daftar
+        // menu harus ada di daftar
         if (cariMenu($daftarMenu, $idMenu) === null) {
             $errors[] = 'Menu yang dipilih tidak ditemukan.';
         }
-        // Validasi 4: jumlah 1 - 20
+        // jumlah 1 - 20
         if ($jumlah < 1 || $jumlah > 20) {
             $errors[] = 'Jumlah harus antara 1 sampai 20.';
         }
@@ -72,7 +71,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-/* ---------- Susun objek Pesanan dari session ---------- */
 $pesanan = new Pesanan($_SESSION['pelanggan'] ?? '-', $_SESSION['tipe'] ?? 'takeaway');
 foreach (($_SESSION['keranjang'] ?? []) as $id => $jml) {
     $menu = cariMenu($daftarMenu, (int) $id);
@@ -166,7 +164,6 @@ function e(string $teks): string { return htmlspecialchars($teks, ENT_QUOTES, 'U
             </div>
         </div>
 
-        <!-- OUTPUT -->
         <div class="col-lg-7">
             <div class="card shadow-sm">
                 <div class="card-header fw-bold">2. Output – Rincian Pesanan</div>
