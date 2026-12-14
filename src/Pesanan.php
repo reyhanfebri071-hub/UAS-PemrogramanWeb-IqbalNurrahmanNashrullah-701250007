@@ -1,10 +1,6 @@
 <?php
 require_once __DIR__ . '/ItemPesanan.php';
 
-/**
- * Class Pesanan
- * Mengelola seluruh pesanan satu pelanggan dan perhitungannya.
- */
 class Pesanan
 {
     private string $pelanggan;
@@ -21,7 +17,6 @@ class Pesanan
     public function getTipe(): string       { return $this->tipe; }
     public function getItems(): array       { return $this->items; }
 
-    /** Tambah item; jika menu sudah ada, jumlahnya digabung (perulangan foreach). */
     public function tambahItem(MenuItem $menu, int $jumlah): void
     {
         foreach ($this->items as $item) {
@@ -33,7 +28,6 @@ class Pesanan
         $this->items[] = new ItemPesanan($menu, $jumlah);
     }
 
-    /** Jumlahkan subtotal semua item (perulangan foreach). */
     public function hitungSubtotal(): int
     {
         $total = 0;
@@ -43,7 +37,6 @@ class Pesanan
         return $total;
     }
 
-    /** Diskon bertingkat memakai percabangan if / elseif. */
     public function getPersenDiskon(): int
     {
         $subtotal = $this->hitungSubtotal();
@@ -60,7 +53,6 @@ class Pesanan
         return (int) round($this->hitungSubtotal() * $this->getPersenDiskon() / 100);
     }
 
-    /** Biaya tambahan sesuai tipe pesanan memakai switch-case. */
     public function hitungBiayaTambahan(): int
     {
         switch ($this->tipe) {
