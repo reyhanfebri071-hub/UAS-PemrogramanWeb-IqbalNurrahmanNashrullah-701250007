@@ -1,10 +1,6 @@
 <?php
 require_once __DIR__ . '/MenuItem.php';
 
-/**
- * Class ItemPesanan
- * Satu baris pesanan: menu + jumlah.
- */
 class ItemPesanan
 {
     private MenuItem $menu;
