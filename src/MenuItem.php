@@ -1,9 +1,4 @@
 <?php
-/**
- * Class MenuItem
- * Merepresentasikan satu menu makanan/minuman.
- * Property dibuat private (Encapsulation), diakses lewat getter.
- */
 class MenuItem
 {
     private int $id;
